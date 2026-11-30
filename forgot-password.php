@@ -99,7 +99,7 @@ require 'dbconfig/config.php';
 <?php  
 if(isset($_POST['sendpwd']))
 {
-$eml=$_POST['eml'];
+$eml=mysqli_real_escape_string($con,$_POST['eml']);
 $query="select * from empuserinfo where eml='".$eml."'";
 $query_run=mysqli_query($con,$query);
 
